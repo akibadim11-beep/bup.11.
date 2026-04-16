@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="BUP Law 11 Batch - Official Student Website | Department of Law, Bangladesh University of Professionals">
+    <title>BUP Law 11 Batch | Department of Law</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+
+        :root {
+            --primary: #1e40af;
+        }
+
+        * {
+            transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+            transition-duration: 300ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(6deg); }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s backwards;
+        }
+
+        .hero-title {
+            animation: fadeInUp 1s ease backwards;
+        }
+
+        .navbar {
+            backdrop-filter: blur(16px);
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            border-radius: 9999px;
+        }
+
+        .law-icon {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        .search-input {
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 0 5px rgba(30, 64, 175, 0.25);
+            transform: scale(1.02);
+        }
+
+        /* Mobile friendly card adjustments */
+        @media (max-width: 640px) {
+            .card {
+                margin-bottom: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-['Inter'] overflow-x-hidden">
+
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 to-sky-400 z-[9999] w-0"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar bg-slate-950/95 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-5 py-4 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-[#1e40af] to-[#60a5fa] rounded-2xl flex items-center justify-center text-3xl law-icon shadow-md">⚖️</div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">BUP LAW</h1>
+                    <p class="text-[10px] text-blue-400 -mt-1 font-medium">11 BATCH • DEPT. OF LAW</p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a onclick="smoothScroll('home')" class="hover:text-blue-400">Home</a>
+                <a onclick="smoothScroll('section-a')" class="hover:text-blue-400">Section A</a>
+                <a onclick="smoothScroll('section-b')" class="hover:text-blue-400">Section B</a>
+                <a onclick="smoothScroll('quotes')" class="hover:text-blue-400">Wisdom</a>
+            </div>
+
+            <!-- Global Search -->
+            <div class="hidden md:block flex-1 max-w-xs mx-6">
+                <div class="relative">
+                    <input id="global-search" 
+                           type="text" 
+                           placeholder="Search student..."
+                           class="search-input w-full bg-white/10 border border-slate-700 focus:border-blue-500 rounded-3xl py-3 px-5 pl-12 text-sm focus:outline-none">
+                    <i onclick="globalSearch()" class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                </div>
+            </div>
+
+            <!-- Right side -->
+            <div class="flex items-center gap-x-3">
+                <a href="https://www.facebook.com/share/1Aq9r2m8Xf/?mibextid=wwXIfr" target="_blank" 
+                   class="w-9 h-9 flex items-center justify-center bg-white/10 hover:bg-blue-600 rounded-2xl text-lg">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/buplawxi?igsh=MXJ3NjNxb29qa2hocA==" target="_blank" 
+                   class="w-9 h-9 flex items-center justify-center bg-white/10 hover:bg-pink-600 rounded-2xl text-lg">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-5 py-6">
+            <div class="flex flex-col gap-5 text-lg">
+                <a onclick="smoothScroll('home');toggleMobileMenu()" class="py-2">🏠 Home</a>
+                <a onclick="smoothScroll('section-a');toggleMobileMenu()" class="py-2">👥 Section A</a>
+                <a onclick="smoothScroll('section-b');toggleMobileMenu()" class="py-2">👥 Section B</a>
+                <a onclick="smoothScroll('quotes');toggleMobileMenu()" class="py-2">⚖️ Legal Wisdom</a>
+                
+                <div class="pt-4 border-t border-slate-700">
+                    <input id="mobile-search" type="text" placeholder="Search by name or roll..." 
+                           class="search-input w-full bg-white/10 border border-slate-700 rounded-3xl py-4 px-6">
+                    <button onclick="globalSearch();toggleMobileMenu()" 
+                            class="mt-4 w-full bg-blue-600 py-4 rounded-3xl font-semibold">Search Batch</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="min-h-screen flex items-center bg-gradient-to-br from-slate-950 via-[#1e40af] to-slate-950 relative">
+        <div class="max-w-screen-2xl mx-auto px-5 py-16 text-center md:text-left">
+            <div class="max-w-2xl mx-auto md:mx-0">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm mb-6">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    OFFICIAL 11TH BATCH
+                </div>
+                
+                <h1 class="hero-title text-5xl md:text-6xl font-bold leading-tight tracking-tight text-white mb-4">
+                    BUP LAW 11<br>BATCH
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-200 mb-8">Department of Law<br>Bangladesh University of Professionals</p>
+                
+                <p class="text-slate-300 text-lg mb-10 max-w-md mx-auto md:mx-0">
+                    106 dedicated students shaping the future of justice.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button onclick="smoothScroll('section-a')" 
+                            class="bg-white text-slate-900 font-semibold py-4 px-8 rounded-3xl flex items-center justify-center gap-3 hover:scale-105">
+                        <i class="fa-solid fa-users"></i> Section A
+                    </button>
+                    <button onclick="smoothScroll('section-b')" 
+                            class="border border-white/70 py-4 px-8 rounded-3xl flex items-center justify-center gap-3 hover:bg-white/10">
+                        <i class="fa-solid fa-users"></i> Section B
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Law Icon -->
+        <div class="absolute bottom-10 right-6 md:right-12 text-8xl opacity-20 law-icon hidden md:block">⚖️</div>
+    </header>
+
+    <!-- SECTION A -->
+    <section id="section-a" class="max-w-screen-2xl mx-auto px-5 py-16">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+            <div>
+                <span class="bg-blue-600 text-white text-xs font-bold px-5 py-2 rounded-3xl">SECTION A • 52 STUDENTS</span>
+                <h2 class="section-header text-4xl font-semibold mt-3">Section A</h2>
+            </div>
+            <input id="search-a" type="text" placeholder="Search name or roll..." 
+                   onkeyup="filterA()" 
+                   class="search-input w-full sm:w-80 bg-white text-slate-900 rounded-3xl px-6 py-4 text-base shadow-inner">
+        </div>
+        
+        <div id="cards-a" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- JS populated -->
+        </div>
+    </section>
+
+    <!-- SECTION B -->
+    <section id="section-b" class="max-w-screen-2xl mx-auto px-5 py-16 bg-slate-900">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+            <div>
+                <span class="bg-amber-500 text-slate-900 text-xs font-bold px-5 py-2 rounded-3xl">SECTION B • 54 STUDENTS</span>
+                <h2 class="section-header text-4xl font-semibold mt-3">Section B</h2>
+            </div>
+            <input id="search-b" type="text" placeholder="Search name or roll..." 
+                   onkeyup="filterB()" 
+                   class="search-input w-full sm:w-80 bg-white text-slate-900 rounded-3xl px-6 py-4 text-base shadow-inner">
+        </div>
+        
+        <div id="cards-b" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- JS populated -->
+        </div>
+    </section>
+
+    <!-- QUOTES -->
+    <section id="quotes" class="max-w-screen-2xl mx-auto px-5 py-16 bg-gradient-to-br from-slate-950 to-[#1e40af]">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-semibold text-white">Legal Wisdom</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-lg p-8 rounded-3xl border border-white/10">
+                <i class="fa-solid fa-quote-left text-5xl text-blue-300/40 mb-6"></i>
+                <p class="text-lg italic leading-relaxed">"The end of law is not to abolish or restrain, but to preserve and enlarge freedom."</p>
+                <p class="mt-6 text-sm text-blue-200">— John Locke</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-lg p-8 rounded-3xl border border-white/10">
+                <i class="fa-solid fa-quote-left text-5xl text-amber-300/40 mb-6"></i>
+                <p class="text-lg italic leading-relaxed">"Justice is the constant and perpetual will to render to every man his due."</p>
+                <p class="mt-6 text-sm text-amber-200">— Emperor Justinian I</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800">
+        <div class="max-w-screen-2xl mx-auto px-5 text-center">
+            <div class="flex justify-center mb-6">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-sky-400 rounded-3xl flex items-center justify-center text-4xl">⚖️</div>
+            </div>
+            <p class="text-xl font-semibold">BUP Law 11 Batch</p>
+            <p class="text-slate-400 mt-1">Department of Law, Bangladesh University of Professionals</p>
+            <p class="text-xs text-slate-500 mt-8">Designed by Akib Al Azad</p>
+        </div>
+    </footer>
+
+    <script>
+        // Student Data
+        const sectionA = [
+            {name: "SYED SAMIUZZAMAN", roll: "24429509009"},
+            {name: "RUBAYA KHANAM", roll: "26429511001"},
+            {name: "MEEM SUMO RAHMAN", roll: "26429511003"},
+            {name: "MD. RABBI MIA", roll: "26429511005"},
+            {name: "ADIBA AFREEN ADRITA", roll: "26429511007"},
+            {name: "MD. HAFIJUR RAHMAN FAIAZ", roll: "26429511011"},
+            {name: "KONIKA KARMOKAR PRITI", roll: "26429511013"},
+            {name: "HUMAYRA BINTEY ARIF", roll: "26429511015"},
+            {name: "AHAMMAD BIN FARUK PLABON", roll: "26429511017"},
+            {name: "NAFISA TABASSUM NOWRIN", roll: "26429511019"},
+            {name: "MAZUZA BINTI NUN", roll: "26429511021"},
+            {name: "FATEMA AKTER SHIKHA", roll: "26429511027"},
+            {name: "SK. ARMAN HOSSAIN", roll: "26429511029"},
+            {name: "MD. EMRAN HOSSEN LIKHON", roll: "26429511033"},
+            {name: "MD. JAWAD AL RIDWAN KHAN", roll: "26429511035"},
+            {name: "RIYAD HASSAN", roll: "26429511037"},
+            {name: "MOHAMMAD ABDULLAH FAHIM", roll: "26429511039"},
+            {name: "MST. KHADIJA AKTER", roll: "26429511041"},
+            {name: "KHATHIJA AKTER", roll: "26429511043"},
+            {name: "MD. ZIHAD", roll: "26429511045"},
+            {name: "NAFIZA TABASSUM MAHIYA", roll: "26429511047"},
+            {name: "KHANDAKAR NAZIA TABASSUM", roll: "26429511049"},
+            {name: "DILIR DAIYAN KHAN SHAMI", roll: "26429511051"},
+            {name: "MST. BRISTI KHATUN", roll: "26429511053"},
+            {name: "MD RAHAT TANZIM RAFI", roll: "26429511057"},
+            {name: "MOHAMMAD RAFID ZAMAN", roll: "26429511059"},
+            {name: "MUHAMMAD JAWADUL ISLAM BHUIYAN", roll: "26429511061"},
+            {name: "SAIMA ZIA", roll: "26429511063"},
+            {name: "MD. SIYAM", roll: "26429511065"},
+            {name: "ISRAT JAHAN", roll: "26429511067"},
+            {name: "MAHIR SHARIARE", roll: "26429511069"},
+            {name: "UMMUL ARIFIN BINTA ASLAM", roll: "26429511071"},
+            {name: "REEZVY TABASSUM ELA", roll: "26429511073"},
+            {name: "MD. MOHAIMINUL KABIR AFRAD ABONTO", roll: "26429511079"},
+            {name: "AKIB AL AZAD", roll: "26429511081"},
+            {name: "UMMAY HABIBA", roll: "26429511083"},
+            {name: "MD. ZAHIDUL ISLAM", roll: "26429511085"},
+            {name: "MUHAMMAD ABDUR ROUF", roll: "26429511087"},
+            {name: "SHABNAJ AKTHER MIM", roll: "26429511089"},
+            {name: "MD. ADNAN MUSTAIN", roll: "26429511091"},
+            {name: "MST. TAHMINA AKTER MIM", roll: "26429511093"},
+            {name: "SHAH SANJIDA BHUIYAN", roll: "26429511095"},
+            {name: "AFIA FARJANA URMY", roll: "26429511099"},
+            {name: "SHREYA RAHMAN", roll: "26429511101"},
+            {name: "MST. SUMAIYA AKTER SHARMILA", roll: "26429511103"},
+            {name: "IRTIZA BINTE IQBAL", roll: "26429511105"},
+            {name: "SAMIHA TAHSIN", roll: "26429511107"},
+            {name: "ILMA IBTIDA", roll: "26429511111"},
+            {name: "SADMAN-AL-HASAN", roll: "26429511113"},
+            {name: "THA-SIN HASAN HRIDOY", roll: "26429511115"},
+            {name: "JANNATUL MAWA JESSICA", roll: "26429511117"},
+            {name: "MST. TAHSIN TAMANNA LIZA", roll: "26429511119"}
+        ];
+
+        const sectionB = [
+            {name: "MD. ABU RAYHAN", roll: "25429510018"},
+            {name: "KABERI HALDER", roll: "25429510034"},
+            {name: "TASPIA BINTI ISLAM PRIONTY", roll: "26429511006"},
+            {name: "TASFIA ZAMAN", roll: "26429511008"},
+            {name: "MD. SHAH RIYER RAJ", roll: "26429511010"},
+            {name: "EKRAMUL HUQ ISHMAM", roll: "26429511014"},
+            {name: "ZARIN SABAH", roll: "26429511016"},
+            {name: "SHADMAN REZOWAN", roll: "26429511018"},
+            {name: "TABASSUM KADER MYSHA", roll: "26429511020"},
+            {name: "SARA AKBAR", roll: "26429511022"},
+            {name: "MOSFIK ZAMAN MIAH", roll: "26429511024"},
+            {name: "MD. MAHMUDUL HASAN", roll: "26429511026"},
+            {name: "TAHMIDA SANJIM", roll: "26429511028"},
+            {name: "MD. TAWFIQUR RAHMAN TALHA", roll: "26429511030"},
+            {name: "SHEIKH RIFAT", roll: "26429511034"},
+            {name: "MD. ABIR CHOWDHURY RAFIU", roll: "26429511036"},
+            {name: "ANJUMAN FERDOUSI TASFIA", roll: "26429511038"},
+            {name: "IMTIAZ UDDIN AHMED CHOWDHURY", roll: "26429511040"},
+            {name: "TAMASSUM TAHARAT", roll: "26429511042"},
+            {name: "MST. FATEMA JANNAT MAHI", roll: "26429511044"},
+            {name: "JARIF AL ARAF", roll: "26429511048"},
+            {name: "SIMU AKTER", roll: "26429511050"},
+            {name: "SAYED MOHAMMED NAIMUR RAHMAN", roll: "26429511052"},
+            {name: "MD. AKIBUL HASAN", roll: "26429511054"},
+            {name: "TASMIM ALAM OTHOY", roll: "26429511056"},
+            {name: "KHALID BIN HOSSAIN", roll: "26429511058"},
+            {name: "TAHSIN MOHAMMAD DIP", roll: "26429511060"},
+            {name: "MD. RIYAZ RABBI KALLOL", roll: "26429511062"},
+            {name: "TAYEBA TABASSUM", roll: "26429511064"},
+            {name: "ANGELINA CHING CHING", roll: "26429511066"},
+            {name: "MD. SHAHIN ALAM", roll: "26429511068"},
+            {name: "MD. JUBAYER SADIK", roll: "26429511070"},
+            {name: "SARA ANOWAR SIDDIKA", roll: "26429511072"},
+            {name: "TASHFIA NOOR DISHI", roll: "26429511074"},
+            {name: "SYEDA SADIA TASNIM", roll: "26429511076"},
+            {name: "MD. MUNTASHEER MAHMUD MURAD", roll: "26429511078"},
+            {name: "MAHZUJA MAHIRA", roll: "26429511080"},
+            {name: "AFIA JAHAN OYSHEE", roll: "26429511082"},
+            {name: "AFIA FARZANA JHUMA", roll: "26429511084"},
+            {name: "MST. NAURIN AZAD ATHAY", roll: "26429511086"},
+            {name: "NISHAT TASNIM", roll: "26429511088"},
+            {name: "FAHMI FAIROOZ", roll: "26429511090"},
+            {name: "SADIA ISLAM SHANTA", roll: "26429511092"},
+            {name: "METHILA FARJANA DOLA", roll: "26429511094"},
+            {name: "SABIKUN NAHAR", roll: "26429511096"},
+            {name: "RUPREKHA TASMI ESHA", roll: "26429511098"},
+            {name: "MAHMUDUL HASAN DIP", roll: "26429511102"},
+            {name: "RIFAT UL ALAM", roll: "26429511104"},
+            {name: "SHAMIA SHIRIN SHILA", roll: "26429511106"},
+            {name: "MD. ABDULLAH AL NOMAN SARKAR", roll: "26429511108"},
+            {name: "ZANNATUL FERDOWS HANIFA", roll: "26429511110"},
+            {name: "MD. NAYEM HASAN MARUF", roll: "26429511114"},
+            {name: "MD. SHAMSUDDIN AHMED", roll: "26429511116"},
+            {name: "SHANJANA AFROJA MITHI", roll: "26429511118"}
+        ];
+
+        function createCard(student, section) {
+            return `
+            <div class="card bg-white text-slate-900 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2">
+                <div class="p-6">
+                    <div class="flex justify-end mb-4">
+                        <span class="text-4xl law-icon">⚖️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 leading-tight">${student.name}</h3>
+                    <a href="tel:${student.roll}" class="font-mono text-2xl font-bold text-blue-700">${student.roll}</a>
+                </div>
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between text-xs">
+                    <span class="bg-white/20 px-4 py-1 rounded-3xl">${section}</span>
+                    <span>BUP LAW 11</span>
+                </div>
+            </div>`;
+        }
+
+        function renderCards(containerId, data, section) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = data.map(student => createCard(student, section)).join('');
+        }
+
+        function filterA() {
+            const query = document.getElementById('search-a').value.toLowerCase();
+            const filtered = sectionA.filter(s => 
+                s.name.toLowerCase().includes(query) || s.roll.includes(query)
+            );
+            renderCards('cards-a', filtered, 'A');
+        }
+
+        function filterB() {
+            const query = document.getElementById('search-b').value.toLowerCase();
+            const filtered = sectionB.filter(s => 
+                s.name.toLowerCase().includes(query) || s.roll.includes(query)
+            );
+            renderCards('cards-b', filtered, 'B');
+        }
+
+        function globalSearch() {
+            const query = (document.getElementById('global-search') || document.getElementById('mobile-search')).value.toLowerCase().trim();
+            if (!query) return;
+
+            const allStudents = [
+                ...sectionA.map(s => ({...s, section: 'A'})),
+                ...sectionB.map(s => ({...s, section: 'B'}))
+            ];
+
+            const results = allStudents.filter(s => 
+                s.name.toLowerCase().includes(query) || s.roll.includes(query)
+            );
+
+            if (results.length === 0) {
+                alert("No student found.");
+                return;
+            }
+
+            let html = `<div class="fixed inset-0 bg-black/80 flex items-center justify-center z-[10000] p-4" onclick="this.remove()">`;
+            html += `<div onclick="event.stopImmediatePropagation()" class="bg-white text-slate-900 rounded-3xl max-w-md w-full max-h-[80vh] overflow-auto">`;
+            html += `<div class="p-6 border-b font-semibold text-xl">Search Results (${results.length})</div>`;
+            html += `<div class="p-6 space-y-4">`;
+            
+            results.forEach(student => {
+                html += `
+                <div class="border-b pb-4 last:border-0">
+                    <h4 class="font-semibold">${student.name}</h4>
+                    <p class="font-mono text-blue-700">${student.roll}</p>
+                    <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-3xl mt-2 inline-block">Section ${student.section}</span>
+                </div>`;
+            });
+            
+            html += `</div></div></div>`;
+            document.body.insertAdjacentHTML('beforeend', html);
+        }
+
+        function smoothScroll(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Progress bar
+        function initProgressBar() {
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById("progress-bar").style.width = scrolled + "%";
+            });
+        }
+
+        // Initialize website
+        function initWebsite() {
+            renderCards('cards-a', sectionA, 'A');
+            renderCards('cards-b', sectionB, 'B');
+            initProgressBar();
+            
+            console.log("%c✅ BUP Law 11 Batch - Fully Mobile Optimized & Professional", 
+                        "background:#1e40af; color:white; padding:8px 12px; border-radius:8px; font-size:13px");
+        }
+
+        window.onload = initWebsite;
+    </script>
+</body>
+</html>
